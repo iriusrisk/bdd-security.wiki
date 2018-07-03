@@ -4,7 +4,7 @@ By default, the project is configured to test the demonstration vulnerable web a
 
 Configuration is done in two ways:
 
-1. Environment variables or config.xml
+1. Environment variables or config.xml.
 All settings in config.xml can be set using environment variables, and only if the environment variable does not exist, then bdd-security would read the setting from the config.xml.
 1. A Java class that contains Selenium steps to login and navigate your app (defined in the _class_ attribute in config.xml)
 
