@@ -22,9 +22,17 @@ For example to run the 'authentication' and 'http_headers' features but to skip 
 Simply run the SecurityTest file as a JUnit test, and specify the cucumber.options as a system property in the run configuration.
 
 ## Using config.xml and the command line
-All settings in the config.xml file can be overridden by placing them on the command line.  This is a more docker-friendly mode to launch BDD-Security, whereby config.xml can stay more or less static, while all the needed test parameters are passed on the command line.  For example:
+All settings in the config.xml file can be overridden by placing them on the command line.  This is a more docker-friendly mode to launch BDD-Security, whereby config.xml can stay more or less static, while all the needed test parameters are passed on the command line.  For example, the config.xml file has tags for:
+`    <class>net.continuumsecurity.examples.ropeytasks.RopeyTasksApplication</class>
 
-    
+    <upstreamProxy>
+        <host></host>
+        <port></port>
+        <noProxyHosts></noProxyHosts><!-- ie: localhost,127.0.0.1,192.168.10.2 -->
+    </upstreamProxy>`
+
+Values for those tags can be provided in the config.xml or alternatively passed on the command line like this:
+
     docker run -it -e "class=net.continuumsecurity.examples.ropeytasks.RopeyTasksApplication" -e "upstreamProxy.port=8888" continuumsecurity/bdd-security
 
 ## Docker
