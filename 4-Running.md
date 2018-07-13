@@ -24,13 +24,13 @@ Simply run the SecurityTest file as a JUnit test, and specify the cucumber.optio
 ## Using config.xml and the command line
 All settings in the config.xml file can be overridden by placing them on the command line.  This is a more docker-friendly mode to launch BDD-Security, whereby config.xml can stay more or less static, while all the needed test parameters are passed on the command line.  For example, the config.xml file has tags for:
 
-`
+> 
     <class>net.continuumsecurity.examples.ropeytasks.RopeyTasksApplication</class>
 
     <upstreamProxy>
         <host></host>
         <port></port>
-    </upstreamProxy>`
+    </upstreamProxy>
 
 Values for those tags can be provided in the config.xml or alternatively passed on the command line like this:
 
@@ -47,7 +47,7 @@ docker build --no-cache -t continuumsecurity/bdd-security .
 docker run -d continuumsecurity/bdd-security
 
 # run the test suite with custom TAGS and custom URLS
-docker run -d -e "TAGS=@cwe-319-auth" -e "URL=http:\/\/localhost:8080\/xxx/" continuumsecurity/bdd-security
+docker run -d -e "TAGS=@cwe-319-auth" -e "baseUrl=http:\/\/localhost:8080\/xxx/" continuumsecurity/bdd-security
 
 # alternatively you can run the below command to see the logs in the output
 docker run -it continuumsecurity/bdd-security
