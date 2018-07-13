@@ -24,6 +24,7 @@ Simply run the SecurityTest file as a JUnit test, and specify the cucumber.optio
 ## Using config.xml and the command line
 All settings in the config.xml file can be overridden by placing them on the command line.  This is a more docker-friendly mode to launch BDD-Security, whereby config.xml can stay more or less static, while all the needed test parameters are passed on the command line.  For example:
 
+```bash
 docker run -it -e "class=net.continuumsecurity.examples.ropeytasks.RopeyTasksApplication" -e "upstreamProxy.port=8888" continuumsecurity/bdd-security
 
 ## Docker
